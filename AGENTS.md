@@ -39,4 +39,4 @@ These are the only commands. Don't add tools or dependencies unless the issue as
 
 ## Pull requests
 - One issue per PR. Reference the issue (`Fixes #N`) in the description.
-- `main` is protected: a PR needs an approving review from the owner, who merges.
+- `main` is protected: a PR needs one approving review before it can merge, and the owner merges.
