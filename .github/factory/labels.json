@@ -1,0 +1,9 @@
+[
+  {
+    "name": "factory:auto-start",
+    "color": "5319e7",
+    "description": "In the Factory, skip triage, automatically start working on the ticket."
+  },
+  { "name": "status:auto-approved", "color": "0e8a16" },
+  { "name": "status:changes-requested", "color": "b60205" }
+]
