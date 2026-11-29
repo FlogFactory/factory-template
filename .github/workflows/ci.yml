@@ -14,8 +14,6 @@ concurrency:
 
 jobs:
   test:
-    # A freshly generated repository has no package.json yet: stay green until the first real change.
-    if: hashFiles('package.json') != ''
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
