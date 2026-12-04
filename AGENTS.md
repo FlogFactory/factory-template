@@ -25,6 +25,14 @@ These are the only commands. Don't add tools or dependencies unless the issue as
 - When behaviour changes, update its docs and add or adjust a test in the same change.
 - Keep changes to what the issue asks for; mention anything else you notice in the PR instead of changing it.
 
+## Browsers
+Playwright runs in a session against a headless Chromium the Factory host seeds and mounts read-only. A session never downloads a browser.
+- Add `playwright-core` (or `playwright`) and pin a single version. The seed carries one `chromium_headless_shell` revision per Playwright version the project repos pin, read from `pnpm-lock.yaml` on the repo's configured branch: a new or bumped version only reaches the seed after it is merged. The nightly build installs it; if the issue needs it sooner, ask the owner to run `pnpm engine browser-seed` on the host.
+- Check what this session got: `echo "browsers: ${PLAYWRIGHT_BROWSERS_PATH:-<unset>}" && ls "${PLAYWRIGHT_BROWSERS_PATH:-/nonexistent}"`. A `chromium_headless_shell-*` entry in that listing means you have a browser; unset or empty means none, so report that E2E could not run here and prove the change another way. Never run `playwright install` (downloads are disabled on purpose).
+- Launch with `chromium.launch({ headless: true, args: ['--no-sandbox'] })`. Don't set `executablePath`: Playwright resolves the shell from `PLAYWRIGHT_BROWSERS_PATH`. Full Chromium, `headless: false`, video and tracing aren't available.
+- Start any server the test needs on `127.0.0.1`, poll its port until it answers, and stop it in a `finally`.
+- The `playwright-in-sandbox` skill has the details, limits and failure modes.
+
 ## How to work
 <!-- Keep this section as is: it hooks the Factory's skills into plans. -->
 - **Plans name the skill the build follows.**
@@ -39,4 +47,5 @@ These are the only commands. Don't add tools or dependencies unless the issue as
 
 ## Pull requests
 - One issue per PR. Reference the issue (`Fixes #N`) in the description.
-- `main` is protected: a PR needs one approving review before it can merge, and the owner merges.
+- `main` is protected: a PR needs an approving review from the owner, who merges.
+- End the description with a `## Harness notes` section: what in the Factory's harness got in your way in this session (a command the sandbox refused, a tool that failed, a skill or instruction you had to work around, a step you retried), one bullet each, or `None.` The factory's weekly harness review collects these.
