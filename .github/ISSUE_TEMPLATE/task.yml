@@ -1,5 +1,6 @@
 name: Task for the Factory
 description: A change for Factory's agents to plan, build and open a pull request for.
+labels: ["factory:auto-start"]
 body:
   - type: markdown
     attributes:
