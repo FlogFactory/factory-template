@@ -7,7 +7,7 @@ Issues are written here; an automated agent plans each one and opens a pull requ
 ## What's in the repository
 
 - `.github/ISSUE_TEMPLATE/task.yml`: the issue form every change starts from.
-- `.github/workflows/ci.yml`: a starting CI workflow, running tests and checks on every pull request once there is a `package.json`. Replace it with the repository's real one as it takes shape.
+- `.github/workflows/ci.yml`: CI for a pnpm project. Every pull request and push to `main` runs `pnpm check`, `pnpm test`, `pnpm test:e2e:install` and `pnpm test:e2e`, and keeps the Playwright report when a run fails. It calls the repository's own scripts, so it needs a `package.json` with them and the checks have to pass; change the workflow or the scripts to suit the repository.
 - `.github/CODEOWNERS`: sends every change to the owner for review.
 - `AGENTS.md`: how an agent works in this repository. Fill in the layout, commands and conventions.
 
