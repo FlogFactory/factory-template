@@ -48,4 +48,9 @@ Playwright runs in a session against a headless Chromium the Factory host seeds 
 ## Pull requests
 - One issue per PR. Reference the issue (`Fixes #N`) in the description.
 - `main` is protected: a PR needs an approving review from the owner, who merges.
+- To show a screenshot in the description or a comment, commit the image and embed it:
+  - Commit it and push it, on the PR branch if it belongs on `main`. A one-off verification screenshot doesn't belong there: commit it on top of the repo's `factory-assets` branch, which is never merged, under a folder named for the issue, and push that branch.
+  - Embed it as `![alt](https://github.com/<owner>/<repo>/raw/<commit sha>/<path>)`, pinned to the commit SHA, not a branch name.
+  - Don't use `raw.githubusercontent.com` URLs or `gh … --attach`: neither works with the session's App token in a private repo.
+  - Images show only to viewers signed in to GitHub, in a browser; email notifications don't show them.
 - End the description with a `## Harness notes` section: what in the Factory's harness got in your way in this session (a command the sandbox refused, a tool that failed, a skill or instruction you had to work around, a step you retried), one bullet each, or `None.` The factory's weekly harness review collects these.
