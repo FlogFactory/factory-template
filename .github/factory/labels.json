@@ -3,11 +3,6 @@
     "name": "factory:auto-start",
     "color": "5319e7",
     "description": "In the Factory, skip triage, automatically start working on the ticket."
-  }, 
-  {
-    "name": "factory:babysit-pr",
-    "color": "1d76db",
-    "description": "Watch an open PR — fix failing CI, handle comments, drive it to a mergeable state."
   },
   { "name": "status:auto-approved", "color": "0e8a16" },
   { "name": "status:changes-requested", "color": "b60205" }
