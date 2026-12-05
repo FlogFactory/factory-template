@@ -40,7 +40,20 @@ Playwright runs in a session against a headless Chromium the Factory host seeds 
   - New or changed behaviour: `tdd`. The plan names the seams under test.
   - A new module or a changed interface: `codebase-design`, and only then.
 - Write the pull request with `file-pr`.
-- Use the terms in `CONTEXT.md` if the repo has one. If your change adds a domain term, add it there in the same PR.
+- Use the terms in `GLOSSARY.md` if the repo has one. If your change adds a domain term, add it there in the same PR (`domain-modeling` has the format).
+- Read the ADRs in `docs/adr/` that touch the area you're changing. If the change contradicts one, say so in the plan and the PR. If it makes a decision that's hard to reverse, surprising without context and the result of a real trade-off, add an ADR in the same PR (`domain-modeling` has the format and numbering).
+
+## Agent skills
+The `mattpocock-skills` Claude Code plugin is enabled for this repo in `.claude/settings.json`, so sessions install it on first use.
+
+### Issue tracker
+Issues live in this repo's GitHub Issues; use the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+The five canonical triage roles use their default names (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
+
+### Domain docs
+Single-context: one `GLOSSARY.md` at the root and ADRs in `docs/adr/`, both written lazily. See `docs/agents/domain.md`.
 
 ## Don't touch
 - <Generated files, vendored code, migrations already applied, secrets, CI workflows…>
