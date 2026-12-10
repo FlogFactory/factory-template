@@ -15,7 +15,7 @@
     "cf:dev": "cf dev"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.65.2",
     "cf": "^1.0.0-rc.6",
     "vite-plus": "^1.9.0"
   },
